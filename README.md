@@ -1,12 +1,6 @@
 # TTD Booking Assistant – Chrome Extension
 
-**Version:** 1.1  
-**Platform:** Google Chrome  
-**Extension Standard:** Manifest V3  
-**Tech:** JavaScript, HTML, CSS, Chrome Extension APIs  
-**Backend:** None (client-side only)
-
----
+--
 
 ## 📖 Overview
 
@@ -121,21 +115,4 @@ A local mock booking page (`mock/mockBooking.html`) is included to demonstrate t
 - Vanilla JavaScript only — no frameworks or build dependencies.
 - Manifest V3 compliant.
 
----
-
-## 🧪 Testing
-
-Manual acceptance criteria (MVP):
-- [ ] Extension installs successfully.
-- [ ] Multiple pilgrim profiles can be created, edited, and deleted.
-- [ ] Multiple pilgrims can be selected / deselected.
-- [ ] Preferred dates and time slots can be added and reordered.
-- [ ] Preferences persist after restarting Chrome.
-- [ ] Date-first priority logic returns the correct best option.
-- [ ] Next-date fallback works when the top date has no available slots.
-- [ ] Unknown availability is never interpreted as available.
-- [ ] Booking preview displays the correct result.
-- [ ] Workflow states update correctly.
-- [ ] Sensitive data is encrypted and masked.
-- [ ] No TTD website integration is assumed or required.
 
