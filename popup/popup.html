@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TTD Booking Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <div class="popup">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">&#128395;</div>
+        <div class="brand-text">
+          <div class="brand-name">TTD Booking Assistant</div>
+          <div class="brand-ver">v1.1.0</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- Dashboard stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Saved Pilgrims</div>
+          <div class="stat-value" id="statProfiles">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Selected Pilgrims</div>
+          <div class="stat-value" id="statSelected">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Preferred Dates</div>
+          <div class="stat-value" id="statDates">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Preferred Slots</div>
+          <div class="stat-value" id="statSlots">0</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Workflow state -->
+      <div class="state-card">
+        <div class="state-row">
+          <div class="state-label">Workflow State</div>
+          <div class="state-value" id="stateValue">Idle</div>
+        </div>
+        <div class="state-desc" id="stateDesc">No active workflow.</div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button class="btn btn-primary btn-full" id="btnDashboard">Open Dashboard</button>
+        <button class="btn btn-secondary btn-full" id="btnProfiles">Manage Pilgrims</button>
+        <button class="btn btn-secondary btn-full" id="btnPreferences">Manage Preferences</button>
+        <button class="btn btn-outline btn-full" id="btnMockBooking">Open Mock Booking Page</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Quick status -->
+      <div class="quick-status">
+        <div class="qs-item">
+          <div class="qs-label">Ranking</div>
+          <div class="qs-value" id="qsRanking">Date-first</div>
+        </div>
+        <div class="qs-item">
+          <div class="qs-label">Confirmation</div>
+          <div class="qs-value" id="qsConfirmation">Manual</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-text">Data stored locally on your device.</div>
+    </footer>
+  </div>
+
+  <script src="../utils/logger.js"></script>
+  <script src="../utils/dateUtils.js"></script>
+  <script src="../utils/validators.js"></script>
+  <script src="../storage/encryption.js"></script>
+  <script src="../storage/storageManager.js"></script>
+  <script src="../modules/selectionManager.js"></script>
+  <script src="../modules/preferenceManager.js"></script>
+  <script src="../modules/profileManager.js"></script>
+  <script src="popup.js"></script>
+
+</body>
+</html>

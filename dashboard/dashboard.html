@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TTD Booking Assistant – Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <div class="app">
+    <header class="app-header">
+      <div class="app-brand">
+        <div class="app-brand-icon">&#128395;</div>
+        <div class="app-brand-text">
+          <div class="app-brand-name">TTD Booking Assistant</div>
+          <div class="app-brand-sub">Darshan ticket booking assistant • v1.1.0</div>
+        </div>
+      </div>
+      <div class="app-header-actions">
+        <button class="icon-btn" id="btnRefresh" title="Refresh"><span>&#8635;</span></button>
+        <button class="icon-btn btn-danger" id="btnClearAll" title="Clear all data">&#128465;</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="dashboard">Dashboard</button>
+      <button class="tab" data-tab="pilgrims">Pilgrims</button>
+      <button class="tab" data-tab="preferences">Preferences</button>
+      <button class="tab" data-tab="preview">Booking Preview</button>
+    </nav>
+
+    <main class="panels">
+
+      <!-- ===== DASHBOARD TAB ===== -->
+      <section class="panel active" id="panel-dashboard">
+        <div class="section">
+          <h2 class="section-title">Overview</h2>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="dashProfiles">0</div>
+              <div class="stat-label">Saved Pilgrims</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="dashSelected">0</div>
+              <div class="stat-label">Selected for Booking</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="dashDates">0</div>
+              <div class="stat-label">Preferred Dates</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="dashSlots">0</div>
+              <div class="stat-label">Preferred Time Slots</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Booking Configuration</h2>
+          <div class="config-grid">
+            <div class="config-item">
+              <div class="config-label">Ranking Strategy</div>
+              <div class="config-value" id="cfgRanking">Date-first</div>
+            </div>
+            <div class="config-item">
+              <div class="config-label">Fallback Strategy</div>
+              <div class="config-value" id="cfgFallback">Next preferred date</div>
+            </div>
+            <div class="config-item">
+              <div class="config-label">Confirmation Mode</div>
+              <div class="config-value" id="cfgConfirmation">Manual</div>
+            </div>
+            <div class="config-item">
+              <div class="config-label">Max Pilgrims</div>
+              <div class="config-value" id="cfgMaxPilgrims">6</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Workflow State</h2>
+          <div class="state-card">
+            <div class="state-row">
+              <div class="state-label">Current State</div>
+              <div class="state-value" id="wfState">Idle</div>
+            </div>
+            <div class="state-row">
+              <div class="state-label">Current Date</div>
+              <div class="state-value" id="wfDate">—</div>
+            </div>
+            <div class="state-row">
+              <div class="state-label">Current Slot</div>
+              <div class="state-value" id="wfSlot">—</div>
+            </div>
+            <div class="state-row">
+              <div class="state-label">Last Result</div>
+              <div class="state-value" id="wfResult">—</div>
+            </div>
+          </div>
+          <div class="hint">Workflow state is independent of the UI and persists in local storage.</div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">Quick Actions</h2>
+          <div class="actions">
+            <button class="btn btn-primary" id="dashBtnOpenPopup">Open Popup</button>
+            <button class="btn btn-secondary" id="dashBtnMockBooking">Open Mock Booking Page</button>
+            <button class="btn btn-outline" id="dashBtnResetWorkflow">Reset Workflow</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PILGRIMS TAB ===== -->
+      <section class="panel" id="panel-pilgrims">
+        <div class="panel-header">
+          <div>
+            <h2 class="section-title">Pilgrim Profiles</h2>
+            <p class="subtitle">Save and manage multiple pilgrim profiles. Sensitive ID numbers are masked.</p>
+          </div>
+          <button class="btn btn-primary" id="btnAddProfile">+ Add Pilgrim</button>
+        </div>
+
+        <div class="search-bar">
+          <input type="search" id="pilgrimSearch" placeholder="Search pilgrims by name...">
+          <span class="count-badge" id="pilgrimCountBadge">0 profiles</span>
+        </div>
+
+        <div class="selection-summary">
+          <span class="sel-label">Selected:</span>
+          <span class="sel-value" id="selPilgrimCount">0</span>
+          <span class="sel-divider">|</span>
+          <span class="sel-names" id="selPilgrimNames">None</span>
+          <button class="btn btn-outline btn-sm" id="btnSelectAll">Select All</button>
+          <button class="btn btn-outline btn-sm" id="btnDeselectAll">Deselect All</button>
+        </div>
+
+        <div class="profiles-list" id="profilesList">
+          <!-- profile cards rendered here -->
+        </div>
+
+        <div class="empty" id="pilgrimsEmpty" style="display:none;">
+          <div class="empty-icon">&#128100;</div>
+          <div class="empty-title">No pilgrim profiles yet</div>
+          <div class="empty-desc">Add your first pilgrim profile to get started.</div>
+          <button class="btn btn-primary" id="btnAddProfileEmpty">+ Add Pilgrim</button>
+        </div>
+      </section>
+
+      <!-- ===== PREFERENCES TAB ===== -->
+      <section class="panel" id="panel-preferences">
+        <div class="panel-header">
+          <h2 class="section-title">Booking Preferences</h2>
+          <p class="subtitle">Configure preferred dates and time slots. Priority order matters: first = highest priority.</p>
+        </div>
+
+        <!-- Dates -->
+        <div class="pref-section">
+          <div class="pref-section-header">
+            <h3>Preferred Dates</h3>
+            <span class="pref-count" id="prefDatesCount">0</span>
+          </div>
+          <div class="input-row">
+            <input type="date" id="newDateInput" min="">
+            <button class="btn btn-sm btn-primary" id="btnAddDate">Add Date</button>
+          </div>
+          <div class="pref-list" id="datesList">
+            <!-- date items rendered here -->
+          </div>
+          <div class="hint">Drag or use move controls to reorder. First date = highest priority. Past dates are not allowed.</div>
+        </div>
+
+        <!-- Slots -->
+        <div class="pref-section">
+          <div class="pref-section-header">
+            <h3>Preferred Time Slots</h3>
+            <span class="pref-count" id="prefSlotsCount">0</span>
+          </div>
+          <div class="input-row">
+            <input type="text" id="newSlotInput" placeholder="e.g. 10:00-11:00">
+            <button class="btn btn-sm btn-primary" id="btnAddSlot">Add Slot</button>
+          </div>
+          <div class="pref-list" id="slotsList">
+            <!-- slot items rendered here -->
+          </div>
+          <div class="hint">Use HH:MM-HH:MM format. First slot = highest priority. Duplicates are not allowed.</div>
+        </div>
+      </section>
+
+      <!-- ===== PREVIEW TAB ===== -->
+      <section class="panel" id="panel-preview">
+        <div class="panel-header">
+          <h2 class="section-title">Booking Preview & Confirmation</h2>
+          <p class="subtitle">Run the priority engine against mock availability and review the best match before booking.</p>
+        </div>
+
+        <div class="preview-controls">
+          <button class="btn btn-primary" id="btnRunEngine">Run Priority Engine</button>
+          <button class="btn btn-secondary" id="btnEngineSettings">Use Mock Availability</button>
+        </div>
+
+        <div class="preview-card" id="previewCard" style="display:none;">
+          <div class="preview-status" id="previewStatus">—</div>
+          <div class="preview-detail">
+            <div class="pd-row"><span class="pd-label">Date</span><span class="pd-value" id="pdDate">—</span></div>
+            <div class="pd-row"><span class="pd-label">Time Slot</span><span class="pd-value" id="pdSlot">—</span></div>
+            <div class="pd-row"><span class="pd-label">Date Priority</span><span class="pd-value" id="pdDatePriority">—</span></div>
+            <div class="pd-row"><span class="pd-label">Slot Priority</span><span class="pd-value" id="pdSlotPriority">—</span></div>
+            <div class="pd-row"><span class="pd-label">Selected Pilgrims</span><span class="pd-value" id="pdPilgrims">—</span></div>
+            <div class="pd-row"><span class="pd-label">Pilgrim Count</span><span class="pd-value" id="pdCount">0</span></div>
+            <div class="pd-row"><span class="pd-label">Validation</span><span class="pd-value" id="pdValidation">—</span></div>
+          </div>
+          <div class="preview-actions">
+            <button class="btn btn-outline btn-sm" id="btnEditSelection">Edit Selection</button>
+            <button class="btn btn-success btn-sm" id="btnConfirmPreview">Confirm &amp; Proceed (Manual)</button>
+          </div>
+          <div class="preview-note">Final booking submission and payment remain manual on the TTD website.</div>
+        </div>
+
+        <div class="empty" id="previewEmpty" style="display:none;">
+          <div class="empty-icon">&#128204;</div>
+          <div class="empty-title">No booking option evaluated yet</div>
+          <div class="empty-desc">Configure dates, slots and pilgrims, then run the priority engine.</div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <span>Data stored locally on your device via Chrome storage. No external servers.</span>
+      <span class="footer-divider">|</span>
+      <span id="footerPassphrase">Passphrase: not set</span>
+    </footer>
+
+  </div>
+
+  <!-- ===== MODAL: Add/Edit Profile ===== -->
+  <div class="modal" id="profileModal" style="display:none;">
+    <div class="modal-backdrop" id="profileModalBackdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Pilgrim</h3>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <form id="profileForm">
+        <input type="hidden" id="profileId">
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" id="fFullName" placeholder="e.g. Ram Sharma" required>
+          </div>
+          <div class="form-field">
+            <label>Age <span class="req">*</span></label>
+            <input type="number" id="fAge" min="1" max="120" placeholder="e.g. 45" required>
+          </div>
+          <div class="form-field">
+            <label>Gender <span class="req">*</span></label>
+            <select id="fGender" required>
+              <option value="">Select gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>ID Proof Type <span class="req">*</span></label>
+            <select id="fIdType" required>
+              <option value="">Select ID type</option>
+              <option value="Aadhaar">Aadhaar</option>
+              <option value="Passport">Passport</option>
+              <option value="Voter ID">Voter ID</option>
+              <option value="Driving License">Driving License</option>
+              <option value="PAN Card">PAN Card</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>ID Proof Number <span class="req">*</span></label>
+            <input type="text" id="fIdNumber" placeholder="Sensitive — encrypted at rest" required>
+            <span class="field-hint">Encrypted with your passphrase before storage.</span>
+          </div>
+          <div class="form-field">
+            <label>Mobile Number <span class="req">*</span></label>
+            <input type="text" id="fMobile" placeholder="e.g. 9876543210" required>
+          </div>
+        </div>
+        <div id="profileFormError" class="form-error" style="display:none;"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnModalCancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnModalSave">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: Passphrase ===== -->
+  <div class="modal" id="passphraseModal" style="display:none;">
+    <div class="modal-backdrop" id="passphraseModalBackdrop"></div>
+    <div class="modal-content" style="width:400px;">
+      <div class="modal-header">
+        <h3>Set Encryption Passphrase</h3>
+        <button class="modal-close" id="passphraseModalClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="passphrase-desc">Create a passphrase to encrypt sensitive ID proof numbers. The passphrase is held in memory only and never stored.</p>
+        <div class="form-field">
+          <label>Passphrase <span class="req">*</span></label>
+          <input type="password" id="fPassphrase" placeholder="Enter passphrase" required>
+        </div>
+        <div id="passphraseError" class="form-error" style="display:none;"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btnPassphraseSkip">Skip (no encryption)</button>
+        <button type="button" class="btn btn-primary" id="btnPassphraseSet">Set Passphrase</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../utils/logger.js"></script>
+  <script src="../utils/dateUtils.js"></script>
+  <script src="../utils/validators.js"></script>
+  <script src="../storage/encryption.js"></script>
+  <script src="../storage/storageManager.js"></script>
+  <script src="../modules/selectionManager.js"></script>
+  <script src="../modules/preferenceManager.js"></script>
+  <script src="../modules/profileManager.js"></script>
+  <script src="../modules/priorityEngine.js"></script>
+  <script src="../modules/workflowManager.js"></script>
+  <script src="../modules/bookingPreview.js"></script>
+  <script src="../adapters/bookingAdapter.js"></script>
+  <script src="dashboard.js"></script>
+
+</body>
+</html>

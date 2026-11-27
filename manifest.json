@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "TTD Booking Assistant",
+  "version": "1.1.0",
+  "description": "Simplify TTD darshan ticket booking with saved pilgrim profiles, date/time-slot preferences, and a date-first priority engine.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://localhost/*",
+    "https://localhost/*",
+    "file://*/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "TTD Booking Assistant",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["mock/mockBooking.html", "mock/mockBooking.js", "mock/mockAvailability.json"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
