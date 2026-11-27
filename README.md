@@ -139,12 +139,3 @@ Manual acceptance criteria (MVP):
 - [ ] Sensitive data is encrypted and masked.
 - [ ] No TTD website integration is assumed or required.
 
----
-
-## 📄 License
-
-MIT License. See `LICENSE` if present.
-
----
-
-*Built per the TTD Booking Assistant PRD v1.1. Part B (actual TTD frontend integration) is specified separately after inspecting the real TTD booking frontend.*
